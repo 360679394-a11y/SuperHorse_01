@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://ocb06ujxvamg"]
+
+[ext_resource type="Script" uid="uid://cf1fpwkjwc6r1" path="res://scenes/enemies/blade_monster/blade_monster.gd" id="1_ivkf3"]
+[ext_resource type="Texture2D" uid="uid://ddmexluf7knfb" path="res://scenes/enemies/blade_monster/blade_monster_idle.png" id="2_luva4"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3bp5y"]
+radius = 13.976706
+height = 44.925125
+
+[node name="BladeMonster" type="CharacterBody2D" unique_id=1417745445 groups=["enemies"]]
+script = ExtResource("1_ivkf3")
+drop_weapon_type = null
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076050757]
+texture = ExtResource("2_luva4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375004507]
+position = Vector2(-12, 57)
+scale = Vector2(6.01, 6.01)
+shape = SubResource("CapsuleShape2D_3bp5y")

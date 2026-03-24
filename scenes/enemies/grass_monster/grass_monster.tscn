@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bmh38qjhjet57"]
+
+[ext_resource type="Texture2D" uid="uid://bo5hya5idcfja" path="res://scenes/enemies/grass_monster/grass_monster_idle.png" id="1_7oqlf"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_d2gna"]
+size = Vector2(27.995867, 36.65289)
+
+[node name="Grass" type="StaticBody2D" unique_id=736320279 groups=["grass"]]
+collision_mask = 255
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1228449938]
+position = Vector2(-156, 123)
+texture = ExtResource("1_7oqlf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=653062392]
+position = Vector2(-126.500015, 300.40002)
+scale = Vector2(9.68, 9.68)
+shape = SubResource("RectangleShape2D_d2gna")

@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dce8vkvhtejep"]
+
+[ext_resource type="Script" uid="uid://ucttp47v8dfs" path="res://scenes/player/player.gd" id="1_onrkg"]
+[ext_resource type="Texture2D" uid="uid://b37r7kx3scvka" path="res://scenes/player/player_sprite.png" id="2_i3pqv"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_hqtel"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
+
+[node name="Player" type="CharacterBody2D" unique_id=1397313614 groups=["player"]]
+collision_layer = 2
+collision_mask = 5
+script = ExtResource("1_onrkg")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1079334855]
+scale = Vector2(0.435, 0.435)
+texture = ExtResource("2_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2088722116]
+position = Vector2(-36, -84)
+scale = Vector2(27.215, 27.215)
+shape = SubResource("CapsuleShape2D_hqtel")
+
+[node name="AttackArea" type="Area2D" parent="." unique_id=1278201859]
+position = Vector2(118, -171)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1284549862]
+position = Vector2(319, -4)
+scale = Vector2(17.715, 17.715)
+shape = SubResource("RectangleShape2D_sweqy")
