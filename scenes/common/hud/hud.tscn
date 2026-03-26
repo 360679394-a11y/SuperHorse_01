@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://duv3qd5e86xpd"]
+
+[ext_resource type="Script" uid="uid://sqptdu3dwbn1" path="res://scenes/common/hud/hud.gd" id="1_in6jw"]
+[ext_resource type="Texture2D" uid="uid://dom20i184s0of" path="res://scenes/weapons/arrow_knife/arrow_knife.png" id="2_f2gxc"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1118080427]
+script = ExtResource("1_in6jw")
+
+[node name="CurrentWeaponIcon" type="TextureRect" parent="." unique_id=1115841852]
+offset_top = -1.0
+offset_right = 40.0
+offset_bottom = 39.0
+scale = Vector2(2.305, 2.305)
+texture = ExtResource("2_f2gxc")
+expand_mode = 1
+stretch_mode = 4

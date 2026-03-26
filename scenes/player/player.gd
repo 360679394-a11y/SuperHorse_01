@@ -1,117 +1,154 @@
 extends CharacterBody2D
-# 预加载飞刀子弹场景，以便随时实例化
-var arrow_knife_scene = preload("res://scenes/weapons/arrow_knife/arrow_knife.tscn")
-var inventory = ["base_knife"] # 玩家拥有的武器列表 [cite: 7]
-var current_weapon_index = 0   # 当前选中的武器索引
-var weapon_cooldown = false    # 飞刀冷却状态 [cite: 8]
-# --- 物理参数 ---
-const SPEED = 300.0        # 左右移动的速度
-const JUMP_VELOCITY = -600.0 # 跳跃的力度（向上为负数）
-var gravity = 1500         # 重力强度 
 
-# --- 战斗与资源 ---
-var current_weapon = "base_knife" # 初始默认持有草刀 
+var action_history = []  
+var is_recording = false 
+
+# 预加载资源
+var arrow_knife_scene = preload("res://scenes/weapons/arrow_knife/arrow_knife.tscn")
+var pickup_scene = preload("res://scenes/items/Knife_pickup.tscn")
+
+var current_weapon = "" 
+const SPEED = 300.0        
+const JUMP_VELOCITY = -500.0 
+var gravity = 1500         
 
 func _physics_process(delta):
-	# 1. 重力逻辑：如果马不在地板上，就每帧增加向下的速度
+	# --- 1. 物理移动逻辑 ---
 	if not is_on_floor():
 		velocity.y += gravity * delta
 
-	# 2. 跳跃逻辑：当按下 W 或 Space 且在地面上时 
 	if Input.is_action_just_pressed("jump") and is_on_floor():
 		velocity.y = JUMP_VELOCITY
 
-	# 3. 移动逻辑：获取 A/D 键的左右输入状态 
 	var direction = Input.get_axis("move_left", "move_right")
 	if direction:
 		velocity.x = direction * SPEED
-		# 自动转向：根据移动方向翻转图片
 		$Sprite2D.flip_h = direction < 0
-		# 让攻击范围（AttackArea）也跟着转向
 		$AttackArea.scale.x = direction
 	else:
-		# 没按键时，速度逐渐归零（摩擦力效果）
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# 4. 执行移动：这是 CharacterBody2D 核心函数，处理碰撞和滑动
 	move_and_slide()
 
-	# 5. 攻击触发：按下 J 键时执行攻击函数 
-	if Input.is_action_just_pressed("attack"):
+	# --- 2. 录制逻辑 ---
+	var attacking = Input.is_action_just_pressed("attack")
+	if not is_recording:
+		if is_on_floor() and (abs(velocity.x) > 0.1 or attacking):
+			is_recording = true
+	
+	if is_recording:
+		var frame_data = {
+			"pos": global_position,
+			"scale": self.scale,      # 记录大小，防止影子马巨大化
+			"flip": $Sprite2D.flip_h,
+			"shoot": attacking,
+			"weapon": current_weapon
+		}
+		action_history.append(frame_data)
+	
+	# --- 3. 战斗与交互触发 ---
+	if attacking:
 		perform_attack()
-	# 按 E 拾取
-	if Input.is_action_just_pressed("interact"):
-		check_pickup()
 
-# 按 Q 切换
-	if Input.is_action_just_pressed("switch_weapon"):
-		switch_weapon()
-# 攻击的具体行为
+	if Input.is_action_just_pressed("pickup"):
+		if not check_pickup():
+			check_portal()
+
+# --- 战斗相关函数 ---
+
 func perform_attack():
-	# 打印调试信息，确认当前使用的是什么
-	print("马发起了攻击，使用的是: ", current_weapon)
-
-	# --- 核心逻辑：判断武器类型 ---
-
 	if current_weapon == "flying_knife":
-		# 如果是飞刀，执行远程射击
 		fire_projectile()
 	else:
-		# 如果是草刀（base_knife），执行原本的近战割草逻辑
 		var targets = $AttackArea.get_overlapping_bodies()
 		for target in targets:
-			if target.is_in_group("grass"):
-				target.queue_free() # 割草
-			elif target.is_in_group("enemies"):
+			if target.is_in_group("enemies"):
+				# 怪物死后掉落飞刀
+				spawn_monster_drop(target.global_position)
 				if target.has_method("take_damage"):
-					target.take_damage(current_weapon) # 击败小怪
-# 拾取武器的逻辑
-func check_pickup():
-	# 获取马头感应区内所有的 Area2D 节点
-	var areas = $AttackArea.get_overlapping_areas() 
-	
-	for a in areas:
-		# 安全检查：必须在 pickups 组，且必须有名为 weapon_name 的变量
-		if a.is_in_group("pickups") and "weapon_name" in a:
-			var name = a.weapon_name # 这行现在安全了
-			
-			if not inventory.has(name):
-				inventory.append(name)
-				print("捡到了新武器: ", name)
-			
-			# 捡起后销毁地上的掉落物
-			a.queue_free()
-# 切换武器的逻辑
-func switch_weapon():
-	if inventory.size() > 1:
-		# 在武器列表里轮换：0 -> 1 -> 0
-		current_weapon_index = (current_weapon_index + 1) % inventory.size()
-		current_weapon = inventory[current_weapon_index]
-		print("当前切换至: ", current_weapon)
-		
-		# 这里可以根据武器名字，改变马的颜色或者显示的图片（视觉反馈）
-		if current_weapon == "flying_knife":
-			$Sprite2D.modulate = Color(0.5, 0.8, 1) # 变成蓝色代表飞刀
-		else:
-			$Sprite2D.modulate = Color(1, 1, 1) # 变回白色代表普通刀
-# 武器进化接口：由怪物死后调用
-func change_weapon(new_weapon):
-	current_weapon = new_weapon
-	print("进化完成！当前刀种: ", current_weapon)
-# 发射远程飞刀
+					target.take_damage(current_weapon)
+				else:
+					target.queue_free()
+			elif target.is_in_group("grass"):
+				target.queue_free()
+
+func spawn_monster_drop(drop_pos):
+	var drop = pickup_scene.instantiate()
+	get_parent().add_child(drop)
+	drop.global_position = drop_pos
+	if "weapon_name" in drop:
+		drop.weapon_name = "flying_knife"
+
 func fire_projectile():
 	var knife = arrow_knife_scene.instantiate()
+	var offset_x = 30 
+	var offset_y = -50 # 【发射高度】这里调高了飞刀的生成位置
 	
-	var offset = 30 
-	if $Sprite2D.flip_h:
-		knife.global_position = $AttackArea.global_position + Vector2(-offset, 0)
-		knife.direction = -1
-		# --- 新增：让飞刀的图片也向左翻转 ---
-		knife.get_node("Sprite2D").flip_h = true 
-	else:
-		knife.global_position = $AttackArea.global_position + Vector2(offset, 0)
-		knife.direction = 1
-		# --- 新增：确保向右时图片是不翻转的 ---
-		knife.get_node("Sprite2D").flip_h = false
-		
+	var spawn_x = -offset_x if $Sprite2D.flip_h else offset_x
+	knife.global_position = global_position + Vector2(spawn_x, offset_y)
+	knife.direction = -1.0 if $Sprite2D.flip_h else 1.0
+	
 	get_parent().add_child(knife)
+	
+	if knife.has_node("Sprite2D"):
+		knife.get_node("Sprite2D").flip_h = $Sprite2D.flip_h
+
+# --- 拾取与传送函数 ---
+
+func check_pickup() -> bool:
+	var areas = $AttackArea.get_overlapping_areas()
+	for a in areas:
+		if a.is_in_group("pickups") and "weapon_name" in a:
+			
+			# 【修复1：逻辑】如果手里的武器和地上的不同，才扔掉旧的；相同则直接吃掉
+			if current_weapon != "" and current_weapon != a.weapon_name:
+				spawn_dropped_weapon(current_weapon)
+			
+			current_weapon = a.weapon_name
+			update_hud(current_weapon)
+			
+			# 【修复2：彻底删除】防幽灵残留
+			# 尝试寻找这个拾取物的顶级父节点并彻底销毁
+			if a.owner != null and a.owner != get_tree().current_scene:
+				a.owner.queue_free()
+			elif a.get_parent() is RigidBody2D or a.get_parent() is CharacterBody2D:
+				a.get_parent().queue_free()
+			else:
+				# 否则连自己带子节点直接删掉
+				a.queue_free()
+				
+			return true
+	return false
+func spawn_dropped_weapon(old_weapon_name):
+	var drop = pickup_scene.instantiate()
+	get_parent().add_child(drop)
+	var dir_offset = -150 if $Sprite2D.flip_h else 150
+	drop.global_position = global_position + Vector2(dir_offset, 0) 
+	drop.weapon_name = old_weapon_name
+
+func check_portal():
+	var areas = $AttackArea.get_overlapping_areas()
+	for a in areas:
+		if a.is_in_group("portals"):
+			spawn_ghost()
+			global_position = Vector2(100, 500)
+			break
+
+func spawn_ghost():
+	var ghost_scene = load("res://scenes/ghostplayer/ghost_player.tscn")
+	get_tree().call_group("ghosts", "queue_free") 
+	
+	if ghost_scene and action_history.size() > 0:
+		var ghost = ghost_scene.instantiate()
+		ghost.recorded_actions = action_history.duplicate()
+		get_parent().add_child(ghost)
+		
+	action_history.clear()
+	is_recording = false
+
+func update_hud(_weapon_name):
+	var hud = get_parent().get_node_or_null("HUD")
+	if hud:
+		var path = "res://scenes/weapons/arrow_knife/arrow_knife.png"
+		if FileAccess.file_exists(path) and hud.has_method("update_weapon_icon"):
+			hud.update_weapon_icon(path)

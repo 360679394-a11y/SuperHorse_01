@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://ocb06ujxvamg"]
+
+[ext_resource type="Script" uid="uid://cf1fpwkjwc6r1" path="res://scenes/enemies/blade_monster/white_blademonster.gd" id="1_ivkf3"]
+[ext_resource type="Texture2D" uid="uid://biyimc1e284iw" path="res://scenes/enemies/blade_monster/white_blademonster.png" id="2_grq4u"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3bp5y"]
+radius = 13.976706
+height = 44.925125
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_man1u"]
+size = Vector2(21.666668, 33.312164)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aajs1"]
+size = Vector2(303.75946, 149.65286)
+
+[node name="BladeMonster" type="CharacterBody2D" unique_id=1417745445 groups=["enemies"]]
+collision_layer = 5
+script = ExtResource("1_ivkf3")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076050757]
+position = Vector2(4, 57)
+scale = Vector2(3.065, 3.065)
+texture = ExtResource("2_grq4u")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375004507]
+position = Vector2(-12, 47)
+scale = Vector2(6.01, 6.01)
+shape = SubResource("CapsuleShape2D_3bp5y")
+
+[node name="HurtBox" type="Area2D" parent="." unique_id=483281568]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=221363931]
+position = Vector2(-6.0000005, 51.393536)
+scale = Vector2(7.1999993, 7.7212906)
+shape = SubResource("RectangleShape2D_man1u")
+
+[node name="DetectionZone" type="Area2D" parent="." unique_id=1565032670]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=92992093]
+position = Vector2(14.4999695, 56.000004)
+scale = Vector2(4.1052217, 1.6972613)
+shape = SubResource("RectangleShape2D_aajs1")

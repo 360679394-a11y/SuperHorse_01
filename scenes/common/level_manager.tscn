@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://6j5wuohc5rlq"]
+
+[ext_resource type="Script" uid="uid://bjucruf7ihhfj" path="res://level_manager.gd" id="1_w75ts"]
+[ext_resource type="PackedScene" uid="uid://dce8vkvhtejep" path="res://scenes/player/player.tscn" id="2_duopk"]
+
+[node name="Level_2" type="Node" unique_id=71061024]
+script = ExtResource("1_w75ts")
+
+[node name="TileMap" type="TileMap" parent="." unique_id=856481415]
+format = 2
+
+[node name="Player" parent="." unique_id=1397313614 instance=ExtResource("2_duopk")]
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=1355233749]
+
+[node name="SpawnPoints1" type="Marker2D" parent="SpawnPoints" unique_id=482362007]
+
+[node name="SpawnPoints2" type="Marker2D" parent="SpawnPoints" unique_id=1658988396]
+
+[node name="SpawnPoints3" type="Marker2D" parent="SpawnPoints" unique_id=802989395]

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ddmexluf7knfb"
-path="res://.godot/imported/blade_monster_idle.png-09faff1b80c900dda32b1bad68c27657.ctex"
+uid="uid://bkb0mfgs681jw"
+path="res://.godot/imported/Ground_background.png-bbc68ed6bcd5fde7b3c09077155cb033.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/enemies/blade_monster/blade_monster_idle.png"
-dest_files=["res://.godot/imported/blade_monster_idle.png-09faff1b80c900dda32b1bad68c27657.ctex"]
+source_file="res://Ground_background.png"
+dest_files=["res://.godot/imported/Ground_background.png-bbc68ed6bcd5fde7b3c09077155cb033.ctex"]
 
 [params]
 

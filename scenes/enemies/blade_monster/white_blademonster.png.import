@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo5hya5idcfja"
-path="res://.godot/imported/grass_monster_idle.png-30a908bf036408fc760962a82e323c72.ctex"
+uid="uid://biyimc1e284iw"
+path="res://.godot/imported/white_blademonster.png-0117b2dd5bdc175c62af09c194a3a065.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/enemies/grass_monster/grass_monster_idle.png"
-dest_files=["res://.godot/imported/grass_monster_idle.png-30a908bf036408fc760962a82e323c72.ctex"]
+source_file="res://scenes/enemies/blade_monster/white_blademonster.png"
+dest_files=["res://.godot/imported/white_blademonster.png-0117b2dd5bdc175c62af09c194a3a065.ctex"]
 
 [params]
 
