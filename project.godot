@@ -15,6 +15,14 @@ run/main_scene="uid://bvnni7b512pjc"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://scenes/common/icon.svg"
 
+[autoload]
+
+Global="*uid://bc7fh4wvq55g7"
+
+[dotnet]
+
+project/assembly_name="SuperHorse"
+
 [input]
 
 move_left={

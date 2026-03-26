@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://chkqa2386v0qo"]
+
+[ext_resource type="Texture2D" uid="uid://digouir4y43kb" path="res://All_background.png" id="1_1ogjj"]
+[ext_resource type="Script" uid="uid://bvimgnw8s6gfv" path="res://scripts/level_select.gd" id="2_q3ss3"]
+
+[node name="chapter_1" type="Node2D" unique_id=791649522]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1161386218]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_1ogjj")
+
+[node name="HBoxContainer" type="Control" parent="." unique_id=273959270]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_q3ss3")
+
+[node name="level_1" type="Button" parent="HBoxContainer" unique_id=631345939]
+layout_mode = 0
+offset_left = 160.0
+offset_top = 252.0
+offset_right = 381.0
+offset_bottom = 465.0
+theme_override_font_sizes/font_size = 56
+text = "1"
+
+[node name="level_2" type="Button" parent="HBoxContainer" unique_id=1026837886]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 257.0
+offset_right = 707.0
+offset_bottom = 460.0
+theme_override_font_sizes/font_size = 56
+text = "2"
+
+[node name="level_3" type="Button" parent="HBoxContainer" unique_id=2131752295]
+layout_mode = 0
+offset_left = 774.0
+offset_top = 254.0
+offset_right = 1017.0
+offset_bottom = 455.0
+theme_override_font_sizes/font_size = 56
+text = "3"
+
+[node name="back" type="Button" parent="HBoxContainer" unique_id=952002944]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 179.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 56
+text = "返回"
+
+[connection signal="pressed" from="HBoxContainer/level_1" to="HBoxContainer" method="_on_level_1_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_2" to="HBoxContainer" method="_on_level_2_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_3" to="HBoxContainer" method="_on_level_3_pressed"]
+[connection signal="pressed" from="HBoxContainer/back" to="HBoxContainer" method="_on_back_pressed"]

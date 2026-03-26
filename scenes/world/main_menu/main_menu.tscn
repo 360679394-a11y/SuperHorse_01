@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://by7016lgie2bs"]
+
+[ext_resource type="Script" uid="uid://8mah5w27nhxg" path="res://scripts/main_menu.gd" id="1_yrch6"]
+[ext_resource type="Texture2D" uid="uid://digouir4y43kb" path="res://All_background.png" id="2_nt7m7"]
+
+[node name="main_menu" type="Node2D" unique_id=514176773]
+script = ExtResource("1_yrch6")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=152472951]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_nt7m7")
+
+[node name="Label" type="Label" parent="." unique_id=1312933032]
+offset_left = 414.0
+offset_top = 173.0
+offset_right = 732.0
+offset_bottom = 261.0
+theme_override_font_sizes/font_size = 56
+text = "SuperHorse"
+
+[node name="Button2" type="Button" parent="." unique_id=1856786541]
+offset_left = 462.0
+offset_top = 372.0
+offset_right = 691.0
+offset_bottom = 458.0
+theme_override_font_sizes/font_size = 56
+text = "开始
+"
+
+[node name="Button" type="Button" parent="." unique_id=1744564846]
+offset_left = 459.0
+offset_top = 489.0
+offset_right = 686.0
+offset_bottom = 572.0
+theme_override_font_sizes/font_size = 56
+text = "退出"
+
+[connection signal="pressed" from="Button2" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_exit_game_pressed"]
