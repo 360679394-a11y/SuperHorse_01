@@ -1,16 +1,26 @@
-[gd_scene format=3 uid="uid://duv3qd5e86xpd"]
+[gd_scene format=3 uid="uid://bfn28apnw1wfi"]
 
-[ext_resource type="Script" uid="uid://sqptdu3dwbn1" path="res://scenes/common/hud/hud.gd" id="1_in6jw"]
-[ext_resource type="Texture2D" uid="uid://dom20i184s0of" path="res://scenes/weapons/arrow_knife/arrow_knife.png" id="2_f2gxc"]
+[ext_resource type="Texture2D" uid="uid://cvti8drkpjs22" path="res://scenes/weapons/arrow_white.png" id="1_x84pk"]
+
+[sub_resource type="GDScript" id="GDScript_meko1"]
+script/source = "extends CanvasLayer
+
+# 更新武器图片的函数
+func update_weapon_icon(texture_path: String):
+	if texture_path == \"\":
+		$CurrentWeaponIcon.texture = null
+	else:
+		$CurrentWeaponIcon.texture = load(texture_path)
+"
 
 [node name="HUD" type="CanvasLayer" unique_id=1118080427]
-script = ExtResource("1_in6jw")
+script = SubResource("GDScript_meko1")
 
 [node name="CurrentWeaponIcon" type="TextureRect" parent="." unique_id=1115841852]
 offset_top = -1.0
 offset_right = 40.0
 offset_bottom = 39.0
 scale = Vector2(2.305, 2.305)
-texture = ExtResource("2_f2gxc")
+texture = ExtResource("1_x84pk")
 expand_mode = 1
 stretch_mode = 4

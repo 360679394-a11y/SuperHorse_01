@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cdqn1utc5qv5i"]
+
+[ext_resource type="Script" uid="uid://7jcvaxqg3xco" path="res://scenes/common/arrow_knife/arrow_knife.gd" id="1_gliev"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cqjii"]
+
+[node name="ArrowKnife" type="CharacterBody2D" unique_id=912260205]
+collision_layer = 0
+collision_mask = 74
+script = ExtResource("1_gliev")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=157790714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=217262396]
+shape = SubResource("RectangleShape2D_cqjii")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1810863122]

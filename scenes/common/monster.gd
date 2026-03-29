@@ -8,10 +8,14 @@ extends CharacterBody2D
 # ---------------------------------------------------------
 # 【掉落配置】
 # ---------------------------------------------------------
-var pickup_scene = preload("res://scenes/items/Knife_pickup.tscn")
+var pickup_scene = preload("res://scenes/items/white_Knife_pickup.tscn")
 
 ## 击败后掉落的武器类型，改成 "" 则不掉落
-@export var drop_weapon_type: String = "flying_knife"
+#white_knife
+#red_knife
+#yellow_knife
+#blue_knife
+@export var drop_weapon_type: String = ""
 
 # ---------------------------------------------------------
 # 【攻击模式配置】

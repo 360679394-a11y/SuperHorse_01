@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c2jh3rgopy4jb"]
 
-[ext_resource type="Texture2D" uid="uid://digouir4y43kb" path="res://All_background.png" id="1_bmwvb"]
+[ext_resource type="Texture2D" uid="uid://b48wgtybaltyc" path="res://scenes/world/chapter_select/选关地图.png" id="1_bmwvb"]
 [ext_resource type="Script" uid="uid://4wna8vbbr8hc" path="res://scripts/chapter_select.gd" id="2_6gbpx"]
 
 [node name="chapter_select" type="Node2D" unique_id=1183525631]
@@ -19,41 +19,31 @@ script = ExtResource("2_6gbpx")
 
 [node name="level_1" type="Button" parent="HBoxContainer" unique_id=780557505]
 layout_mode = 0
-offset_left = 91.0
-offset_top = 230.0
-offset_right = 335.0
-offset_bottom = 445.0
+offset_left = 710.00006
+offset_top = 465.0
+offset_right = 954.00006
+offset_bottom = 680.0
+scale = Vector2(0.12242927, 0.33239797)
 theme_override_font_sizes/font_size = 56
-text = "一"
 
 [node name="level_2" type="Button" parent="HBoxContainer" unique_id=1249737468]
 layout_mode = 0
-offset_left = 402.0
-offset_top = 229.0
-offset_right = 675.0
-offset_bottom = 442.0
+offset_left = 949.0
+offset_top = 324.0
+offset_right = 1222.0
+offset_bottom = 537.0
+scale = Vector2(0.108031794, 0.32707235)
 theme_override_font_sizes/font_size = 56
-text = "二"
-
-[node name="level_3" type="Button" parent="HBoxContainer" unique_id=1788170132]
-layout_mode = 0
-offset_left = 746.0
-offset_top = 236.0
-offset_right = 987.0
-offset_bottom = 442.0
-theme_override_font_sizes/font_size = 56
-text = "三"
 
 [node name="back" type="Button" parent="HBoxContainer" unique_id=300542391]
 layout_mode = 0
-offset_left = 29.0
-offset_top = 17.0
-offset_right = 179.0
-offset_bottom = 124.0
+offset_left = 1052.0
+offset_top = 562.0
+offset_right = 1202.0
+offset_bottom = 669.0
+scale = Vector2(0.5357372, 0.6544455)
 theme_override_font_sizes/font_size = 56
-text = "返回"
 
 [connection signal="pressed" from="HBoxContainer/level_1" to="HBoxContainer" method="_on_chapter_1_pressed"]
 [connection signal="pressed" from="HBoxContainer/level_2" to="HBoxContainer" method="_on_chapter_2_pressed"]
-[connection signal="pressed" from="HBoxContainer/level_3" to="HBoxContainer" method="_on_chapter_3_pressed"]
 [connection signal="pressed" from="HBoxContainer/back" to="HBoxContainer" method="_on_back_pressed"]

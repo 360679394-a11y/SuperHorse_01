@@ -1,22 +1,23 @@
 [gd_scene format=3 uid="uid://dce8vkvhtejep"]
 
 [ext_resource type="Script" uid="uid://ucttp47v8dfs" path="res://scenes/player/player.gd" id="1_onrkg"]
-[ext_resource type="Texture2D" uid="uid://b37r7kx3scvka" path="res://scenes/player/player_sprite.png" id="2_i3pqv"]
+[ext_resource type="Texture2D" uid="uid://g5qo7jyp1db1" path="res://scenes/player/player_weapon/player_white01.png" id="2_dovo2"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dovo2"]
 size = Vector2(18.553581, 24.5508)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sweqy"]
-size = Vector2(48.14744, 22.232655)
+size = Vector2(57.25256, 23.293774)
 
 [node name="Player" type="CharacterBody2D" unique_id=1397313614 groups=["player"]]
-collision_layer = 2
-collision_mask = 13
+z_index = 6
+collision_mask = 34
 script = ExtResource("1_onrkg")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1079334855]
-scale = Vector2(0.435, 0.435)
-texture = ExtResource("2_i3pqv")
+scale = Vector2(7.475, 7.475)
+texture = ExtResource("2_dovo2")
+flip_h = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2088722116]
 position = Vector2(-51.574997, -32.925003)
@@ -24,10 +25,10 @@ scale = Vector2(31.215, 27.215)
 shape = SubResource("RectangleShape2D_dovo2")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1278201859]
-position = Vector2(118, -171)
-collision_layer = 3
+position = Vector2(39, -171)
+collision_mask = 26
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1284549862]
-position = Vector2(1.5142822, 131)
-scale = Vector2(19.294304, 31.391384)
+position = Vector2(50.838463, 145.655)
+scale = Vector2(19.294304, 31.39138)
 shape = SubResource("RectangleShape2D_sweqy")

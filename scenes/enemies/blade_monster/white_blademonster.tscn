@@ -4,17 +4,18 @@
 [ext_resource type="Texture2D" uid="uid://biyimc1e284iw" path="res://scenes/enemies/blade_monster/white_blademonster.png" id="2_grq4u"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3bp5y"]
-radius = 13.976706
-height = 44.925125
+radius = 10.078641
+height = 41.662617
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_man1u"]
-size = Vector2(21.666668, 33.312164)
+size = Vector2(3.5683746, 4.0148697)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aajs1"]
-size = Vector2(303.75946, 149.65286)
+size = Vector2(303.75946, 142.58264)
 
 [node name="BladeMonster" type="CharacterBody2D" unique_id=1417745445 groups=["enemies"]]
-collision_layer = 5
+z_index = 4
+collision_layer = 2
 script = ExtResource("1_ivkf3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076050757]
@@ -23,20 +24,23 @@ scale = Vector2(3.065, 3.065)
 texture = ExtResource("2_grq4u")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375004507]
-position = Vector2(-12, 47)
-scale = Vector2(6.01, 6.01)
+position = Vector2(-5, 57)
+scale = Vector2(7.34226, 5.9045734)
 shape = SubResource("CapsuleShape2D_3bp5y")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=483281568]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=221363931]
-position = Vector2(-6.0000005, 51.393536)
-scale = Vector2(7.1999993, 7.7212906)
+position = Vector2(-3, 66.999985)
+scale = Vector2(9.359999, 7.7212906)
 shape = SubResource("RectangleShape2D_man1u")
 
 [node name="DetectionZone" type="Area2D" parent="." unique_id=1565032670]
+z_index = 4
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=92992093]
-position = Vector2(14.4999695, 56.000004)
+position = Vector2(14.4999695, 49.999996)
 scale = Vector2(4.1052217, 1.6972613)
 shape = SubResource("RectangleShape2D_aajs1")

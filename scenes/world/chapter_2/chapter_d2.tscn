@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://dtysh5r82xgyn"]
+
+[ext_resource type="Texture2D" uid="uid://cdsyhhm1rtfgn" path="res://背景（第二章）.png" id="1_a7whj"]
+[ext_resource type="Script" uid="uid://bvimgnw8s6gfv" path="res://scripts/level_select.gd" id="2_ixs22"]
+
+[node name="chapter_2" type="Node2D" unique_id=610809293]
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=128893746]
+offset_right = 1152.0
+offset_bottom = 648.0
+texture = ExtResource("1_a7whj")
+
+[node name="HBoxContainer" type="Control" parent="." unique_id=1155596205]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("2_ixs22")
+
+[node name="level_6" type="Button" parent="HBoxContainer" unique_id=921831953]
+layout_mode = 0
+offset_left = 733.0
+offset_top = 239.0
+offset_right = 948.0
+offset_bottom = 417.0
+theme_override_font_sizes/font_size = 56
+text = "6"
+
+[node name="back" type="Button" parent="HBoxContainer" unique_id=592972617]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 17.0
+offset_right = 179.0
+offset_bottom = 124.0
+theme_override_font_sizes/font_size = 56
+text = "返回"
+
+[connection signal="pressed" from="HBoxContainer/level_6" to="HBoxContainer" method="on_level_6_pressed"]
+[connection signal="pressed" from="HBoxContainer/back" to="HBoxContainer" method="_on_back_pressed"]

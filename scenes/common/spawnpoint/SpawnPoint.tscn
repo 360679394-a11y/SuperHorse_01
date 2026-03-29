@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://c0o83itert366"]
+
+[ext_resource type="Texture2D" uid="uid://8kfok4fp20ua" path="res://scenes/common/portal/spawn_point1.png" id="1_x826x"]
+
+[node name="SpawnPoint1" type="Marker2D" unique_id=1514488223]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1866883393]
+texture = ExtResource("1_x826x")

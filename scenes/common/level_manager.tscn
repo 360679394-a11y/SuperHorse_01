@@ -1,15 +1,16 @@
 [gd_scene format=3 uid="uid://6j5wuohc5rlq"]
 
-[ext_resource type="Script" uid="uid://bjucruf7ihhfj" path="res://level_manager.gd" id="1_w75ts"]
+[ext_resource type="Script" uid="uid://bjucruf7ihhfj" path="res://scenes/common/level_manager.gd" id="1_w75ts"]
 [ext_resource type="PackedScene" uid="uid://dce8vkvhtejep" path="res://scenes/player/player.tscn" id="2_duopk"]
 
-[node name="Level_2" type="Node" unique_id=71061024]
+[node name="Level" type="Node" unique_id=71061024]
 script = ExtResource("1_w75ts")
 
 [node name="TileMap" type="TileMap" parent="." unique_id=856481415]
 format = 2
 
 [node name="Player" parent="." unique_id=1397313614 instance=ExtResource("2_duopk")]
+position = Vector2(384, 384)
 
 [node name="SpawnPoints" type="Node2D" parent="." unique_id=1355233749]
 

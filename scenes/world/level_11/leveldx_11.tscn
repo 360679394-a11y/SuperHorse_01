@@ -1,0 +1,129 @@
+[gd_scene format=3 uid="uid://15ujouw2847q"]
+
+[ext_resource type="Script" uid="uid://dtnu2ivywkkl7" path="res://scenes/world/level_1/level_1.gd" id="1_noagh"]
+[ext_resource type="Script" uid="uid://cpfrk584k5i25" path="res://scenes/world/level_1/001.gd" id="2_1x6wt"]
+[ext_resource type="Texture2D" uid="uid://digouir4y43kb" path="res://All_background.png" id="3_cp5ey"]
+[ext_resource type="PackedScene" uid="uid://bmh38qjhjet57" path="res://scenes/enemies/grass_monster/grass_monster.tscn" id="4_faxmt"]
+[ext_resource type="PackedScene" uid="uid://ocb06ujxvamg" path="res://scenes/enemies/blade_monster/white_blademonster.tscn" id="5_4viwv"]
+[ext_resource type="PackedScene" uid="uid://urcwlwclfi3r" path="res://scenes/common/pickup/knife_pickup.tscn" id="6_g4ow8"]
+[ext_resource type="PackedScene" uid="uid://klkikecb2l7" path="res://scenes/enemies/target/target.tscn" id="7_jsvuy"]
+[ext_resource type="PackedScene" uid="uid://dble2r55ag4cm" path="res://scenes/common/portal/Portal.tscn" id="8_8fpp4"]
+[ext_resource type="PackedScene" uid="uid://dce8vkvhtejep" path="res://scenes/player/player.tscn" id="9_reqnu"]
+[ext_resource type="PackedScene" uid="uid://c0o83itert366" path="res://scenes/common/spawnpoint/SpawnPoint.tscn" id="10_38vod"]
+[ext_resource type="Script" uid="uid://4wna8vbbr8hc" path="res://scripts/chapter_select.gd" id="11_1x6wt"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_hbghi"]
+
+[node name="level_1" type="Node2D" unique_id=1414853986]
+script = ExtResource("1_noagh")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=2135040757 groups=["hud_system"]]
+unique_name_in_owner = true
+layer = 2
+script = ExtResource("2_1x6wt")
+
+[node name="MonsterAlert" type="Control" parent="HUD" unique_id=1041160276]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/MonsterAlert" unique_id=823176207]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TextureRect" type="TextureRect" parent="HUD/MonsterAlert" unique_id=1927558652]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CurrentWeaponIcon" type="TextureRect" parent="HUD" unique_id=1703502667]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2.93, 2.93)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=770716427]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_cp5ey")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1186732588]
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=29522179]
+position = Vector2(-1, 599)
+shape = SubResource("WorldBoundaryShape2D_hbghi")
+
+[node name="grass_monster" parent="." unique_id=736320279 instance=ExtResource("4_faxmt")]
+position = Vector2(390.99997, 508.99994)
+scale = Vector2(0.485, 0.485)
+alert_text = "打死这个草"
+drop_weapon_type = ""
+patrol_point_a = 300.0
+patrol_point_b = 300.0
+patrol_speed = 0.0
+chase_speed = 0.0
+
+[node name="white_blademonster" parent="." unique_id=1417745445 instance=ExtResource("5_4viwv")]
+process_mode = 4
+position = Vector2(145.00002, 521.00006)
+scale = Vector2(0.42, 0.42)
+alert_text = "打死这个刀"
+pickup_scene = ExtResource("6_g4ow8")
+patrol_point_a = 100.0
+patrol_point_b = 100.0
+patrol_speed = 0.0
+chase_speed = 0.0
+
+[node name="target" parent="." unique_id=1638900855 instance=ExtResource("7_jsvuy")]
+process_mode = 4
+position = Vector2(1000, 505)
+scale = Vector2(0.515, 0.515)
+destructible = false
+alert_text = "打打我"
+drop_weapon_type = ""
+trigger_on_hit = true
+trigger_scene = ExtResource("8_8fpp4")
+trigger_spawn_offset = Vector2(-100, 60)
+patrol_point_a = 1100.0
+patrol_point_b = 1100.0
+patrol_speed = 0.0
+chase_speed = 0.0
+
+[node name="Player" parent="." unique_id=1397313614 instance=ExtResource("9_reqnu")]
+position = Vector2(564, 555.00006)
+scale = Vector2(0.145, 0.145)
+collision_mask = 35
+record_on_key = true
+
+[node name="SpawnPoint1" parent="." unique_id=1514488223 instance=ExtResource("10_38vod")]
+position = Vector2(1000, 560)
+
+[node name="HBoxContainer" type="Control" parent="." unique_id=2017521638]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("11_1x6wt")
+
+[node name="back" type="Button" parent="HBoxContainer" unique_id=1541623124]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 6.0
+offset_right = 153.0
+offset_bottom = 113.0
+scale = Vector2(0.5357372, 0.6544455)
+theme_override_font_sizes/font_size = 56
+
+[connection signal="tree_exited" from="grass_monster" to="." method="_on_first_monster_died"]
+[connection signal="tree_exited" from="grass_monster" to="white_blademonster" method="show"]
+[connection signal="pressed" from="HBoxContainer/back" to="HBoxContainer" method="_on_back_pressed"]

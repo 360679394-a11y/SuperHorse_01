@@ -1,20 +1,22 @@
 [gd_scene format=3 uid="uid://bmh38qjhjet57"]
 
 [ext_resource type="Script" uid="uid://cf1fpwkjwc6r1" path="res://scenes/enemies/blade_monster/white_blademonster.gd" id="1_6y0gq"]
-[ext_resource type="Texture2D" uid="uid://ccke23xm2g5e2" path="res://scenes/enemies/grass_monster_idle.png" id="1_csgga"]
+[ext_resource type="Texture2D" uid="uid://ccke23xm2g5e2" path="res://scenes/enemies/grass_monster/grass_monster_idle.png" id="1_csgga"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_3bp5y"]
-radius = 13.976706
-height = 44.925125
+radius = 16.154377
+height = 54.50391
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_man1u"]
-size = Vector2(21.666668, 33.312164)
+size = Vector2(28.449148, 34.737396)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aajs1"]
-size = Vector2(303.75946, 149.65286)
+size = Vector2(128.98355, 149.65286)
 
 [node name="grass_monster" type="CharacterBody2D" unique_id=1417745445 groups=["enemies"]]
-collision_layer = 5
+z_index = 4
+scale = Vector2(1.655, 1.655)
+collision_layer = 2
 script = ExtResource("1_6y0gq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2076050757]
@@ -23,20 +25,23 @@ scale = Vector2(3.065, 3.065)
 texture = ExtResource("1_csgga")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1375004507]
-position = Vector2(-6, 47)
-scale = Vector2(6.01, 6.01)
+position = Vector2(3.0211487, 45.92145)
+scale = Vector2(4.8224287, 4.904773)
 shape = SubResource("CapsuleShape2D_3bp5y")
 
 [node name="HurtBox" type="Area2D" parent="." unique_id=483281568]
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HurtBox" unique_id=221363931]
-position = Vector2(-6.0000005, 51.393536)
-scale = Vector2(7.1999993, 7.7212906)
+position = Vector2(-0.90634733, 45.891228)
+scale = Vector2(7.1999993, 7.721291)
 shape = SubResource("RectangleShape2D_man1u")
 
 [node name="DetectionZone" type="Area2D" parent="." unique_id=1565032670]
+z_index = 4
+collision_layer = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DetectionZone" unique_id=92992093]
-position = Vector2(14.4999695, 56.000004)
-scale = Vector2(4.1052217, 1.6972613)
+position = Vector2(-4.2296076, 56.000008)
+scale = Vector2(2.4828103, 1.8128407)
 shape = SubResource("RectangleShape2D_aajs1")

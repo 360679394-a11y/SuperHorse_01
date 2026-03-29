@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b8r0pw8klli3j"]
+
+[ext_resource type="Texture2D" uid="uid://dlyyledomx3l0" path="res://scenes/common/floor.png" id="1_lsci7"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_srv0j"]
+size = Vector2(29.788555, 9.631956)
+
+[node name="Floor" type="Node2D" unique_id=1405429147]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=187524835]
+rotation = -3.1415927
+collision_layer = 32768
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=217037441]
+texture = ExtResource("1_lsci7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1287814741]
+position = Vector2(-0.53552246, 270.65857)
+scale = Vector2(38.50711, -10.868282)
+shape = SubResource("RectangleShape2D_srv0j")
+one_way_collision_margin = 2.0

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://lu2p440288ro"]
+
+[ext_resource type="Texture2D" uid="uid://cvti8drkpjs22" path="res://scenes/weapons/arrow_white.png" id="2_vimxg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_k0k2o"]
+size = Vector2(9, 20)
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=120417741]
+collision_layer = 4
+collision_mask = 34
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=673858052]
+rotation = 4.712389
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_vimxg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=555217454]
+position = Vector2(0.5, 0)
+scale = Vector2(1.2070178, 1)
+shape = SubResource("RectangleShape2D_k0k2o")

@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://jhosplmsvnti"]
+
+[ext_resource type="Texture2D" uid="uid://ch8lh4ljhb53v" path="res://地块（第二章）.png" id="1_2j05l"]
+[ext_resource type="Texture2D" uid="uid://fwlmq6x4ovjb" path="res://地块（第一章）.png" id="2_3aanl"]
+
+[node name="Ffffloo" type="Node2D" unique_id=1919941123]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=625478792]
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=14398581]
+position = Vector2(1217, -743)
+texture = ExtResource("1_2j05l")
+
+[node name="Sprite2D2" type="Sprite2D" parent="StaticBody2D" unique_id=2027620197]
+position = Vector2(-878, -574)
+texture = ExtResource("2_3aanl")

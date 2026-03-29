@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://by7016lgie2bs"]
 
 [ext_resource type="Script" uid="uid://8mah5w27nhxg" path="res://scripts/main_menu.gd" id="1_yrch6"]
-[ext_resource type="Texture2D" uid="uid://digouir4y43kb" path="res://All_background.png" id="2_nt7m7"]
+[ext_resource type="Texture2D" uid="uid://binph7jha1lrc" path="res://scenes/world/main_menu/开始页面.png" id="2_yrch6"]
+[ext_resource type="Script" uid="uid://bvimgnw8s6gfv" path="res://scripts/level_select.gd" id="3_nt7m7"]
 
 [node name="main_menu" type="Node2D" unique_id=514176773]
 script = ExtResource("1_yrch6")
@@ -9,32 +10,33 @@ script = ExtResource("1_yrch6")
 [node name="TextureRect" type="TextureRect" parent="." unique_id=152472951]
 offset_right = 40.0
 offset_bottom = 40.0
-texture = ExtResource("2_nt7m7")
+texture = ExtResource("2_yrch6")
 
-[node name="Label" type="Label" parent="." unique_id=1312933032]
-offset_left = 414.0
-offset_top = 173.0
-offset_right = 732.0
-offset_bottom = 261.0
-theme_override_font_sizes/font_size = 56
-text = "SuperHorse"
+[node name="HBoxContainer" type="Control" parent="." unique_id=1292788636]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("3_nt7m7")
 
-[node name="Button2" type="Button" parent="." unique_id=1856786541]
-offset_left = 462.0
-offset_top = 372.0
-offset_right = 691.0
-offset_bottom = 458.0
+[node name="Button2" type="Button" parent="HBoxContainer" unique_id=1856786541]
+layout_mode = 0
+offset_left = 388.0
+offset_top = 332.0
+offset_right = 617.0
+offset_bottom = 418.0
 theme_override_font_sizes/font_size = 56
-text = "开始
+text = "
 "
 
-[node name="Button" type="Button" parent="." unique_id=1744564846]
-offset_left = 459.0
-offset_top = 489.0
-offset_right = 686.0
-offset_bottom = 572.0
+[node name="level_1" type="Button" parent="HBoxContainer" unique_id=1939188984]
+layout_mode = 0
+offset_left = 500.00006
+offset_top = 443.00003
+offset_right = 721.00006
+offset_bottom = 656.0
+scale = Vector2(0.93421096, 0.3575443)
 theme_override_font_sizes/font_size = 56
-text = "退出"
 
-[connection signal="pressed" from="Button2" to="." method="_on_start_game_pressed"]
-[connection signal="pressed" from="Button" to="." method="_on_exit_game_pressed"]
+[connection signal="pressed" from="HBoxContainer/Button2" to="." method="_on_start_game_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_1" to="HBoxContainer" method="_on_level_1_pressed"]

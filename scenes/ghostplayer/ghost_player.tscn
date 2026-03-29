@@ -1,31 +1,34 @@
 [gd_scene format=3 uid="uid://bbyygulxeyqb3"]
 
 [ext_resource type="Script" uid="uid://b2ceu73qa1im1" path="res://scenes/ghostplayer/GhostPlayer.gd" id="1_aptxx"]
-[ext_resource type="Texture2D" uid="uid://b37r7kx3scvka" path="res://scenes/player/player_sprite.png" id="1_eqiv3"]
+[ext_resource type="Texture2D" uid="uid://dek8xef3qrbto" path="res://scenes/player/player_weapon/player_white.png" id="2_aptxx"]
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aptxx"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aptxx"]
+size = Vector2(18.553581, 24.5508)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5602v"]
-size = Vector2(48.14744, 22.232655)
+size = Vector2(57.25256, 23.293774)
 
 [node name="GhostPlayer" type="CharacterBody2D" unique_id=1822676112]
 z_index = 5
-position = Vector2(-16.000002, 0)
-collision_layer = 0
+collision_layer = 64
+collision_mask = 545
 script = ExtResource("1_aptxx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2113909868]
-scale = Vector2(0.435, 0.435)
-texture = ExtResource("1_eqiv3")
+scale = Vector2(7.475, 7.475)
+texture = ExtResource("2_aptxx")
+flip_h = true
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=609734303]
-position = Vector2(-36, -84)
-scale = Vector2(27.215, 27.215)
-shape = SubResource("CapsuleShape2D_aptxx")
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="." unique_id=253205813]
+position = Vector2(-51.574997, -32.925003)
+scale = Vector2(31.215, 27.215)
+shape = SubResource("RectangleShape2D_aptxx")
 
 [node name="AttackArea" type="Area2D" parent="." unique_id=1862402944]
+position = Vector2(39, -171)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=743381391]
-position = Vector2(121.99999, -27.99997)
-scale = Vector2(19.294304, 31.391384)
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="AttackArea" unique_id=205466146]
+position = Vector2(50.838, 145.655)
+scale = Vector2(19.294304, 31.39138)
 shape = SubResource("RectangleShape2D_5602v")

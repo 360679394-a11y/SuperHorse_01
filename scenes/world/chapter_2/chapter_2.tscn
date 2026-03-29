@@ -1,59 +1,78 @@
-[gd_scene format=3 uid="uid://dtysh5r82xgyn"]
+[gd_scene format=3 uid="uid://gce71fqrmbwj"]
 
-[ext_resource type="Texture2D" uid="uid://cdsyhhm1rtfgn" path="res://背景（第二章）.png" id="1_a7whj"]
-[ext_resource type="Script" uid="uid://bvimgnw8s6gfv" path="res://scripts/level_select.gd" id="2_ixs22"]
+[ext_resource type="Texture2D" uid="uid://byygu55mu6i07" path="res://scenes/world/chapter_2/选关页面（第二章）.png" id="1_a7whj"]
+[ext_resource type="Script" uid="uid://bvimgnw8s6gfv" path="res://scripts/level_select.gd" id="2_5d4uu"]
 
-[node name="chapter_2" type="Node2D" unique_id=610809293]
+[node name="chapter_1" type="Node2D" unique_id=791649522]
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=128893746]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1161386218]
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("1_a7whj")
 
-[node name="HBoxContainer" type="Control" parent="." unique_id=1155596205]
+[node name="HBoxContainer" type="Control" parent="." unique_id=273959270]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
-script = ExtResource("2_ixs22")
+script = ExtResource("2_5d4uu")
 
-[node name="level_4" type="Button" parent="HBoxContainer" unique_id=739808622]
+[node name="level_8" type="Button" parent="HBoxContainer" unique_id=2131752295]
 layout_mode = 0
-offset_left = 201.0
-offset_top = 240.0
-offset_right = 381.0
-offset_bottom = 407.0
+offset_left = 487.00006
+offset_top = 46.0
+offset_right = 730.00006
+offset_bottom = 247.0
+scale = Vector2(0.6, 0.375)
 theme_override_font_sizes/font_size = 56
-text = "4"
 
-[node name="level_5" type="Button" parent="HBoxContainer" unique_id=2018718289]
+[node name="back" type="Button" parent="HBoxContainer" unique_id=952002944]
 layout_mode = 0
-offset_left = 435.0
-offset_top = 237.0
-offset_right = 637.0
-offset_bottom = 413.0
+offset_left = 1005.0
+offset_top = 499.0
+offset_right = 1155.0
+offset_bottom = 606.0
 theme_override_font_sizes/font_size = 56
-text = "5"
 
-[node name="level_6" type="Button" parent="HBoxContainer" unique_id=921831953]
+[node name="level_9" type="Button" parent="HBoxContainer" unique_id=886142442]
 layout_mode = 0
-offset_left = 733.0
-offset_top = 239.0
-offset_right = 948.0
-offset_bottom = 417.0
+offset_left = 896.99994
+offset_top = 206.00002
+offset_right = 1077.0
+offset_bottom = 373.0
+scale = Vector2(0.6, 0.375)
 theme_override_font_sizes/font_size = 56
-text = "6"
 
-[node name="back" type="Button" parent="HBoxContainer" unique_id=592972617]
+[node name="level_10" type="Button" parent="HBoxContainer" unique_id=937611989]
 layout_mode = 0
-offset_left = 29.0
-offset_top = 17.0
-offset_right = 179.0
-offset_bottom = 124.0
+offset_left = 698.99994
+offset_top = 424.0
+offset_right = 900.99994
+offset_bottom = 600.0
+scale = Vector2(0.6, 0.375)
 theme_override_font_sizes/font_size = 56
-text = "返回"
 
-[connection signal="pressed" from="HBoxContainer/level_4" to="HBoxContainer" method="_on_level_4_pressed"]
-[connection signal="pressed" from="HBoxContainer/level_5" to="HBoxContainer" method="_on_level_5_pressed"]
-[connection signal="pressed" from="HBoxContainer/level_6" to="HBoxContainer" method="on_level_6_pressed"]
+[node name="level_11" type="Button" parent="HBoxContainer" unique_id=674290987]
+layout_mode = 0
+offset_left = 331.00003
+offset_top = 429.00003
+offset_right = 533.0
+offset_bottom = 605.0
+scale = Vector2(0.6, 0.375)
+theme_override_font_sizes/font_size = 56
+
+[node name="level_12" type="Button" parent="HBoxContainer" unique_id=468349727]
+layout_mode = 0
+offset_left = 164.00006
+offset_top = 203.00005
+offset_right = 366.00006
+offset_bottom = 379.00006
+scale = Vector2(0.6, 0.375)
+theme_override_font_sizes/font_size = 56
+
+[connection signal="pressed" from="HBoxContainer/level_8" to="HBoxContainer" method="_on_level_8_pressed"]
 [connection signal="pressed" from="HBoxContainer/back" to="HBoxContainer" method="_on_back_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_9" to="HBoxContainer" method="_on_level_9_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_10" to="HBoxContainer" method="_on_level_10_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_11" to="HBoxContainer" method="_on_level_11_pressed"]
+[connection signal="pressed" from="HBoxContainer/level_12" to="HBoxContainer" method="_on_level_12_pressed"]

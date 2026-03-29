@@ -1,0 +1,392 @@
+[gd_scene format=3 uid="uid://cnar5dq5md2de"]
+
+[ext_resource type="Script" uid="uid://dtnu2ivywkkl7" path="res://scenes/world/level_1/level_1.gd" id="1_cjyj6"]
+[ext_resource type="Script" uid="uid://cpfrk584k5i25" path="res://scenes/world/level_1/001.gd" id="2_fxyj7"]
+[ext_resource type="Shader" uid="uid://7al4aejjg28e" path="res://timer_bar.gdshader" id="3_upuxx"]
+[ext_resource type="Texture2D" uid="uid://bcia0l5qlt5jy" path="res://倒计时填充条（第二章）.png" id="4_s8uoh"]
+[ext_resource type="Texture2D" uid="uid://b40q3wmie72de" path="res://倒计时图标（第二章）.png" id="5_fr7k5"]
+[ext_resource type="Texture2D" uid="uid://cdsyhhm1rtfgn" path="res://背景（第二章）.png" id="6_f051x"]
+[ext_resource type="PackedScene" uid="uid://dble2r55ag4cm" path="res://scenes/common/portal/Portal.tscn" id="7_l8p0v"]
+[ext_resource type="Texture2D" uid="uid://cytxl6g2uiiwx" path="res://终点（第二章）.png" id="8_5wvlr"]
+[ext_resource type="PackedScene" uid="uid://dce8vkvhtejep" path="res://scenes/player/player.tscn" id="9_25a34"]
+[ext_resource type="Texture2D" uid="uid://jsw0ulxdj76t" path="res://scenes/world/level_2/失败界面.png" id="10_2q2o4"]
+[ext_resource type="Texture2D" uid="uid://dek8xef3qrbto" path="res://scenes/player/player_weapon/player_white.png" id="10_8rjr0"]
+[ext_resource type="Texture2D" uid="uid://c6kkt8fgw05h6" path="res://scenes/player/player_weapon/player_red.png" id="11_2m8oh"]
+[ext_resource type="Texture2D" uid="uid://digkk8afmclde" path="res://scenes/player/player_weapon/player_yellow.png" id="12_lo1jf"]
+[ext_resource type="Texture2D" uid="uid://cp4lf85kv8iv0" path="res://scenes/player/player_weapon/player_blue.png" id="13_0lkho"]
+[ext_resource type="Texture2D" uid="uid://cvti8drkpjs22" path="res://scenes/weapons/arrow_white.png" id="14_nl72j"]
+[ext_resource type="Texture2D" uid="uid://cnctbp4rw0gn3" path="res://scenes/weapons/arrow_red.png" id="15_tq22h"]
+[ext_resource type="Texture2D" uid="uid://ce7jdu2mk43wl" path="res://scenes/weapons/arrow_yellow.png" id="16_u5hfl"]
+[ext_resource type="Texture2D" uid="uid://diwih7trgdwta" path="res://scenes/weapons/arrow_blue.png" id="17_3ie37"]
+[ext_resource type="Texture2D" uid="uid://16mgyeqiqmcb" path="res://scenes/common/portal/1阶出生点（第二章）.png" id="18_x6nmn"]
+[ext_resource type="Texture2D" uid="uid://cpllmoevrjxfp" path="res://scenes/common/portal/2阶出生点（第二章）.png" id="19_tdo6y"]
+[ext_resource type="Texture2D" uid="uid://5bkhfx57kxmt" path="res://scenes/common/portal/3阶出生点（第二章）.png" id="20_4754b"]
+[ext_resource type="PackedScene" uid="uid://cq7x1w3etgago" path="res://scenes/enemies/blade_monster/blue_blademonster.tscn" id="22_2q2o4"]
+[ext_resource type="PackedScene" uid="uid://b8r0pw8klli3j" path="res://scenes/common/floor/floor.tscn" id="22_30m82"]
+[ext_resource type="Script" uid="uid://dv4ibp8msbybt" path="res://scenes/common/pressure_plate.gd" id="23_cjyj6"]
+[ext_resource type="PackedScene" uid="uid://qrhpybcfxiaj" path="res://scenes/common/pickup/blue_knife_pickup.tscn" id="23_ymxwp"]
+[ext_resource type="Texture2D" uid="uid://ciu5uqux2vn6e" path="res://粉色按钮.png" id="24_fxyj7"]
+[ext_resource type="Texture2D" uid="uid://cqaryflmoijtk" path="res://粉色按钮（被按压状态）.png" id="25_upuxx"]
+[ext_resource type="Texture2D" uid="uid://7lx2qugm0c23" path="res://蓝色按钮.png" id="26_s8uoh"]
+[ext_resource type="Texture2D" uid="uid://vw5lyjmcv4gn" path="res://蓝色按钮（被按压状态）.png" id="27_fr7k5"]
+[ext_resource type="Script" uid="uid://0kxy3gd63x7u" path="res://scenes/common/door.gd" id="28_f051x"]
+[ext_resource type="Texture2D" uid="uid://b5htsmeqxup5q" path="res://粉色机关墙.png" id="29_l8p0v"]
+[ext_resource type="Texture2D" uid="uid://cn1h7mutp4bgl" path="res://蓝色机关墙.png" id="30_5wvlr"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3epf4"]
+shader = ExtResource("3_upuxx")
+shader_parameter/progress = 1.0
+shader_parameter/opaque_start = 0.1790000085025
+shader_parameter/opaque_end = 0.9230000438425
+
+[sub_resource type="GDScript" id="GDScript_habuq"]
+script/source = "extends Area2D
+
+@export var rounds_required: int = 3
+@export var required_kills: Array[NodePath] = []  # 拖入需要清除的怪物节点
+
+var current_round: int = 0
+var is_entered: bool = false
+
+func _ready():
+	add_to_group(\"portals\")
+	_update_texture()
+
+func _process(_delta):
+	_update_texture()
+
+func _all_killed() -> bool:
+	for path in required_kills:
+		var node = get_node_or_null(path)
+		if node != null and is_instance_valid(node):
+			return false
+	return true
+
+func _update_texture():
+	if _all_killed():
+		modulate = Color(1, 1, 1, 1.0)   # 恢复原色
+	else:
+		modulate = Color(0.5, 0.5, 0.5, 1.0)  # 灰色滤镜
+
+func enter_portal():
+	if is_entered:
+		return
+
+	if not _all_killed():
+		print(\"还有目标未清除，无法进入传送门\")
+		return
+
+	is_entered = true
+
+	var players = get_tree().get_nodes_in_group(\"player\")
+	if players.size() == 0:
+		queue_free()
+		return
+
+	var p = players[0]
+	p.portal_round += 1
+	print(\"当前轮回：\", p.portal_round, \" / \", rounds_required)
+
+	if p.portal_round >= rounds_required:
+		if p.next_scene_path != \"\":
+			get_tree().change_scene_to_file(p.next_scene_path)
+	else:
+		p.respawn()
+
+	queue_free()
+"
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_am784"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_y65ry"]
+size = Vector2(43, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jdsro"]
+size = Vector2(26, 83.80492)
+
+[node name="level_5" type="Node2D" unique_id=1414853986]
+script = ExtResource("1_cjyj6")
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=149364170 groups=["hud_system"]]
+unique_name_in_owner = true
+layer = 2
+script = ExtResource("2_fxyj7")
+
+[node name="MonsterAlert" type="Control" parent="HUD" unique_id=653423966]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="HUD/MonsterAlert" unique_id=765637993]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="TextureRect" type="TextureRect" parent="HUD/MonsterAlert" unique_id=1199616072]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CurrentWeaponIcon" type="TextureRect" parent="HUD" unique_id=386576793]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(2.93, 2.93)
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TimerBar" type="TextureRect" parent="HUD" unique_id=378771449]
+material = SubResource("ShaderMaterial_3epf4")
+offset_left = 758.0
+offset_top = 5.999997
+offset_right = 1508.0
+offset_bottom = 126.0
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("4_s8uoh")
+
+[node name="TextureRect" type="TextureRect" parent="HUD" unique_id=1423361920]
+offset_left = 766.0
+offset_top = -2.999999
+offset_right = 886.00006
+offset_bottom = 117.0
+scale = Vector2(0.385, 0.385)
+texture = ExtResource("5_fr7k5")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=770716427]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 1152.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_f051x")
+
+[node name="Portal" parent="." unique_id=60082492 instance=ExtResource("7_l8p0v")]
+position = Vector2(1132, 129)
+collision_mask = 32769
+script = SubResource("GDScript_habuq")
+required_kills = Array[NodePath]([NodePath("../BladeMonster2")])
+
+[node name="Sprite2D2" type="Sprite2D" parent="Portal" unique_id=1038816155]
+texture = ExtResource("8_5wvlr")
+
+[node name="Player" parent="." unique_id=1397313614 instance=ExtResource("9_25a34")]
+position = Vector2(57, 111.999985)
+scale = Vector2(0.145, 0.145)
+collision_mask = 33315
+record_on_key = true
+time_limit = 200.0
+death_hints = Array[Texture2D]([ExtResource("10_2q2o4")])
+tex_player_white = ExtResource("10_8rjr0")
+tex_player_red = ExtResource("11_2m8oh")
+tex_player_yellow = ExtResource("12_lo1jf")
+tex_player_blue = ExtResource("13_0lkho")
+tex_arrow_white = ExtResource("14_nl72j")
+tex_arrow_red = ExtResource("15_tq22h")
+tex_arrow_yellow = ExtResource("16_u5hfl")
+tex_arrow_blue = ExtResource("17_3ie37")
+spawn_points = Array[NodePath]([NodePath("../SpawnPoint1"), NodePath("../SpawnPoint2"), NodePath("../SpawnPoint3")])
+next_scene_path = "uid://cblhp6y56gb5x"
+max_health = 100
+ghost_damage_player = true
+ghost_damage_enemy = true
+
+[node name="SpawnPoint1" type="Marker2D" parent="." unique_id=1211592543]
+position = Vector2(339, 104)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpawnPoint1" unique_id=2088964874]
+position = Vector2(0, 6)
+texture = ExtResource("18_x6nmn")
+
+[node name="SpawnPoint2" type="Marker2D" parent="." unique_id=145565572]
+position = Vector2(33, 568)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpawnPoint2" unique_id=1566439163]
+texture = ExtResource("19_tdo6y")
+
+[node name="SpawnPoint3" type="Marker2D" parent="." unique_id=1597660740]
+position = Vector2(543, 574)
+
+[node name="Sprite2D" type="Sprite2D" parent="SpawnPoint3" unique_id=497240768]
+position = Vector2(0, -12)
+texture = ExtResource("20_4754b")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1132259162]
+position = Vector2(854, 553)
+
+[node name="BladeMonster2" parent="." unique_id=1417745445 instance=ExtResource("22_2q2o4")]
+position = Vector2(443.99997, 57)
+scale = Vector2(0.285, 0.285)
+collision_mask = 32769
+pickup_scene = ExtResource("23_ymxwp")
+drop_weapon_type = "blue_knife"
+patrol_point_a = 477.0
+patrol_point_b = 477.0
+patrol_speed = 0.0
+chase_speed = 0.0
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1071347805]
+z_index = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1964127696]
+position = Vector2(-1, 599)
+shape = SubResource("WorldBoundaryShape2D_am784")
+
+[node name="Floor23" parent="." unique_id=1584776382 instance=ExtResource("22_30m82")]
+position = Vector2(1012.00006, 206)
+scale = Vector2(-0.06342222, 0.14504673)
+
+[node name="Floor25" parent="." unique_id=1562449411 instance=ExtResource("22_30m82")]
+position = Vector2(1012, 392)
+scale = Vector2(-0.063, 0.1450291)
+
+[node name="Floor14" parent="." unique_id=1520809355 instance=ExtResource("22_30m82")]
+position = Vector2(762, 269)
+scale = Vector2(0.05657418, 0.10504674)
+
+[node name="Floor16" parent="." unique_id=1405429147 instance=ExtResource("22_30m82")]
+visible = false
+position = Vector2(617.00006, 613)
+scale = Vector2(0.5765742, 0.10504674)
+
+[node name="Floor24" parent="." unique_id=1636542929 instance=ExtResource("22_30m82")]
+position = Vector2(762, 486)
+scale = Vector2(0.05657418, 0.10504674)
+
+[node name="Floor22" parent="." unique_id=710875498 instance=ExtResource("22_30m82")]
+position = Vector2(1101.0001, 284)
+scale = Vector2(0.21657662, 0.38504672)
+
+[node name="Floor27" parent="." unique_id=1980851934 instance=ExtResource("22_30m82")]
+position = Vector2(1101, 473)
+scale = Vector2(0.21657662, 0.38504672)
+
+[node name="Floor26" parent="." unique_id=852395549 instance=ExtResource("22_30m82")]
+position = Vector2(1102, 470)
+scale = Vector2(0.09657662, 0.38504672)
+
+[node name="Floor15" parent="." unique_id=358233602 instance=ExtResource("22_30m82")]
+position = Vector2(30.000002, 345)
+scale = Vector2(0.17657569, 0.38504672)
+
+[node name="Floor19" parent="." unique_id=736172279 instance=ExtResource("22_30m82")]
+position = Vector2(22.000002, 562)
+scale = Vector2(0.25657538, 0.38504672)
+
+[node name="Floor17" parent="." unique_id=1030866761 instance=ExtResource("22_30m82")]
+position = Vector2(381.00003, 255)
+scale = Vector2(0.21657448, 0.38504672)
+
+[node name="Floor18" parent="." unique_id=1663948337 instance=ExtResource("22_30m82")]
+position = Vector2(379.00003, 434)
+scale = Vector2(0.21657448, 0.38504672)
+
+[node name="Floor12" parent="." unique_id=229557757 instance=ExtResource("22_30m82")]
+position = Vector2(360, 679)
+scale = Vector2(-0.1434206, 0.38504672)
+
+[node name="Floor7" parent="." unique_id=1490626581 instance=ExtResource("22_30m82")]
+position = Vector2(1069, 380)
+rotation = 1.5707964
+scale = Vector2(0.89657915, 0.38504672)
+
+[node name="Floor8" parent="." unique_id=1418941798 instance=ExtResource("22_30m82")]
+position = Vector2(-128.00003, 379)
+rotation = 1.5707964
+scale = Vector2(0.89657915, 0.38504672)
+
+[node name="Floor9" parent="." unique_id=967695445 instance=ExtResource("22_30m82")]
+position = Vector2(400, 365.00003)
+rotation = 1.5707964
+scale = Vector2(0.40574726, 0.3312553)
+
+[node name="press" type="Area2D" parent="." unique_id=1730272369]
+position = Vector2(1084, 336)
+collision_layer = 128
+collision_mask = 65
+script = ExtResource("23_cjyj6")
+doors = Array[NodePath]([NodePath("../door"), NodePath("../door2"), NodePath("../door3")])
+tex_unpressed = ExtResource("24_fxyj7")
+tex_pressed = ExtResource("25_upuxx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="press" unique_id=1979032096]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_y65ry")
+
+[node name="Sprite2D" type="Sprite2D" parent="press" unique_id=863698632]
+texture = ExtResource("24_fxyj7")
+
+[node name="press_blue" type="Area2D" parent="." unique_id=1096974026]
+position = Vector2(106, 585)
+collision_layer = 128
+collision_mask = 65
+script = ExtResource("23_cjyj6")
+doors = Array[NodePath]([NodePath("../door_blue"), NodePath("")])
+tex_unpressed = ExtResource("26_s8uoh")
+tex_pressed = ExtResource("27_fr7k5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="press_blue" unique_id=1427062050]
+position = Vector2(-0.5, 5.5)
+shape = SubResource("RectangleShape2D_y65ry")
+
+[node name="Sprite2D" type="Sprite2D" parent="press_blue" unique_id=1307979008]
+texture = ExtResource("26_s8uoh")
+
+[node name="door" type="StaticBody2D" parent="." unique_id=645522748]
+position = Vector2(156, 540)
+scale = Vector2(1.1679989, 1.3513812)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("28_f051x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door" unique_id=1099563763]
+position = Vector2(-2, -1.1803551)
+shape = SubResource("RectangleShape2D_jdsro")
+
+[node name="Sprite2D" type="Sprite2D" parent="door" unique_id=285418771]
+texture = ExtResource("29_l8p0v")
+
+[node name="door_blue" type="StaticBody2D" parent="." unique_id=1523609853]
+position = Vector2(738, 365)
+rotation = 1.5707964
+scale = Vector2(-1.2630044, 5.3401437)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("28_f051x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door_blue" unique_id=568321923]
+position = Vector2(-2, -1.1803551)
+shape = SubResource("RectangleShape2D_jdsro")
+
+[node name="Sprite2D" type="Sprite2D" parent="door_blue" unique_id=364267122]
+texture = ExtResource("30_5wvlr")
+
+[node name="door2" type="StaticBody2D" parent="." unique_id=1462965312]
+position = Vector2(275, 243)
+scale = Vector2(1.1679989, 1.4713812)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("28_f051x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door2" unique_id=274500017]
+position = Vector2(-2, -1.1803551)
+shape = SubResource("RectangleShape2D_jdsro")
+
+[node name="Sprite2D" type="Sprite2D" parent="door2" unique_id=1137873550]
+texture = ExtResource("29_l8p0v")
+
+[node name="door3" type="StaticBody2D" parent="." unique_id=1114414833]
+position = Vector2(275, -2.9999962)
+scale = Vector2(1.1679989, 3.2313812)
+collision_layer = 32
+collision_mask = 0
+script = ExtResource("28_f051x")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="door3" unique_id=70499373]
+position = Vector2(-2, -1.1803551)
+shape = SubResource("RectangleShape2D_jdsro")
+
+[node name="Sprite2D" type="Sprite2D" parent="door3" unique_id=1714990217]
+texture = ExtResource("29_l8p0v")
